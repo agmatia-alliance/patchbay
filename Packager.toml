@@ -1,0 +1,34 @@
+name = "patchbay"
+productName = "Patchbay"
+version = "0.1.0"
+identifier = "org.agmatia.patchbay"
+publisher = "Agmatia Alliance"
+description = "Modular infrastructure workspace"
+outDir = "target/bundle"
+
+resources = [
+    "./crates/providers/target/wasm32-wasip2/release/*.wasm"
+]
+
+icons = [
+  "./crates/patchbay-desktop/assets/AppIcon.icns",
+  "./crates/patchbay-desktop/assets/AppIcon16.png",
+  "./crates/patchbay-desktop/assets/AppIcon32.png",
+  "./crates/patchbay-desktop/assets/AppIcon64.png",
+  "./crates/patchbay-desktop/assets/AppIcon128.png",
+  "./crates/patchbay-desktop/assets/AppIcon256.png",
+  "./crates/patchbay-desktop/assets/AppIcon512.png",
+]
+
+[[binaries]]
+path = "../release/patchbay-desktop"
+main = true
+
+[macos]
+minimumSystemVersion = "12.0"
+
+[dmg]
+background = "./crates/patchbay-desktop/assets/banner.png"
+window-size = { width = 640, height = 360 }
+# app-position = { x = 180, y = 175 }
+# application-folder-position = { x = 480, y = 175 }

@@ -1,0 +1,2 @@
+[alias]
+providers = "build --manifest-path crates/providers/Cargo.toml --target wasm32-wasip2 --release"

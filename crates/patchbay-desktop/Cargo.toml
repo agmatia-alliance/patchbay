@@ -1,0 +1,15 @@
+[package]
+name = "patchbay-desktop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+lucide-icons = { version = "1.82.0", default-features = false }
+patchbay-core = { workspace = true }
+# iced = { workspace = true }
+tokio = { workspace = true }
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic.git"
+default-features = false
+features = ["winit", "wgpu", "tokio"]

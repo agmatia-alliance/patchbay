@@ -1,0 +1,54 @@
+package agmatia:patchbay@0.1.0;
+
+interface types {
+    enum field-kind {
+        text,
+        secret,
+        file-path,
+        number,
+    }
+
+    record auth-field {
+        key: string,
+        label: string,
+        kind: field-kind,
+        required: bool,
+    }
+
+    record node {
+        id: string,
+        label: string,
+        subtitle: string,
+        online: bool,
+    }
+
+    record ribbon-action {
+        id: string,
+        title: string,
+        shortcut: option<string>,
+    }
+
+    variant workspace-surface {
+        terminal(string), // session-id
+        vnc(string),      // endpoint
+        inspector(list<tuple<string, string>>),
+    }
+}
+
+/// Функції, які надає саме ядро Patchbay (мережа, логи)
+interface host-capabilities {
+    log: func(msg: string);
+    http-get: func(url: string, headers: list<tuple<string, string>>) -> result<string, string>;
+}
+
+/// Інтерфейс, який має реалізувати кожен Wasm-провайдер
+world provider {
+    import host-capabilities;
+    use types.{auth-field, node, ribbon-action, workspace-surface};
+
+    export provider-name: func() -> string;
+    export auth-schema: func() -> list<auth-field>;
+    export list-nodes: func() -> result<list<node>, string>;
+    export context-actions: func(node: node) -> list<ribbon-action>;
+    export execute-action: func(node-id: string, action-id: string) -> result<workspace-surface, string>;
+}
